@@ -40,7 +40,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn--primary btn--sm" href="mailto:orcelleens@gmail.com?subject=Contact%20depuis%20ton%20portfolio">
+        <a class="btn btn--primary btn--sm" href="#contact" data-contact-open>
           Me contacter
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
@@ -55,7 +55,7 @@
       <a href="#projets">Projets</a>
       <a href="#certifications">Certifications</a>
       <a href="#competences">Socle technique</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" data-contact-open>Me contacter</a>
     </div>
   </header>
 
@@ -419,6 +419,80 @@
       </div>
     </section>
   </main>
+
+  <!-- MODAL CONTACT -->
+  <div id="contact-modal" class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <div class="contact-modal__backdrop" data-contact-close></div>
+    <div class="contact-modal__dialog surface-glow">
+      <div class="contact-modal__head">
+        <div class="contact-modal__identity">
+          <span class="contact-modal__prompt" aria-hidden="true">&gt;_</span>
+          <div>
+            <p class="contact-modal__eyebrow">Orcel Leens · Québec, Canada</p>
+            <h2 id="contact-modal-title" class="contact-modal__title">Démarrer une discussion</h2>
+          </div>
+        </div>
+        <button type="button" class="contact-modal__close" data-contact-close aria-label="Fermer la fenêtre de contact">✕</button>
+      </div>
+
+      <p class="contact-modal__desc">
+        Choisis un sujet pour préparer ton courriel ou contacte-moi directement sur le canal qui te convient.
+      </p>
+
+      <div class="contact-topics" role="group" aria-label="Sujet du message">
+        <button type="button" class="topic-chip is-active" data-contact-topic="Produit web / V1">Produit web / V1</button>
+        <button type="button" class="topic-chip" data-contact-topic="SEO &amp; Analytics">SEO &amp; Analytics</button>
+        <button type="button" class="topic-chip" data-contact-topic="Automatisation n8n">Automatisation n8n</button>
+        <button type="button" class="topic-chip" data-contact-topic="Opportunité / Collaboration">Collaboration</button>
+      </div>
+
+      <div class="contact-modal__cards">
+        <div class="contact-channel contact-channel--primary">
+          <div class="contact-channel__info">
+            <span class="sc-label">Courriel direct</span>
+            <strong>orcelleens@gmail.com</strong>
+          </div>
+          <div class="contact-channel__btns">
+            <a
+              id="contact-mailto-link"
+              class="btn btn--primary btn--sm"
+              href="mailto:orcelleens@gmail.com?subject=Contact%20portfolio%20%C2%B7%20Produit%20web%20%2F%20V1"
+            >
+              Écrire un courriel ↗
+            </a>
+            <button type="button" class="btn btn--ghost btn--sm" data-copy-text="orcelleens@gmail.com">
+              <span data-copy-label>Copier</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-channel">
+          <div class="contact-channel__info">
+            <span class="sc-label">Discord</span>
+            <strong>orcel0106</strong>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" data-copy-text="orcel0106">
+            <span data-copy-label>Copier pseudo</span>
+          </button>
+        </div>
+
+        <div class="contact-modal__socials">
+          <a class="social-tile" href="https://www.linkedin.com/in/orcel-tambo-ngouffo-4a7b88354/" target="_blank" rel="noopener noreferrer">
+            <span class="sc-label">LinkedIn</span>
+            <strong>Orcel Tambo Ngouffo ↗</strong>
+          </a>
+          <a class="social-tile" href="https://www.instagram.com/orcelleens/" target="_blank" rel="noopener noreferrer">
+            <span class="sc-label">Instagram</span>
+            <strong>@orcelleens ↗</strong>
+          </a>
+          <a class="social-tile" href="https://github.com/orcelleens" target="_blank" rel="noopener noreferrer">
+            <span class="sc-label">GitHub</span>
+            <strong>orcelleens ↗</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL APERÇU CERTIFICAT -->
   <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-label="Aperçu du certificat Vercel" hidden>

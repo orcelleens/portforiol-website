@@ -365,6 +365,65 @@ function initScrollVelocityMomentum(): void {
   );
 }
 
+function initContactModal(): void {
+  const modal = document.getElementById('contact-modal');
+  const contactSection = document.getElementById('contact');
+  const mailtoLink = document.getElementById('contact-mailto-link') as HTMLAnchorElement | null;
+  const topicChips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-contact-topic]'));
+  const closeBtn = modal?.querySelector<HTMLButtonElement>('.contact-modal__close') ?? null;
+  if (!modal) return;
+
+  let lastTrigger: HTMLElement | null = null;
+
+  const updateMailto = (topic: string) => {
+    if (!mailtoLink) return;
+    const subject = encodeURIComponent(`Contact portfolio · ${topic}`);
+    const body = encodeURIComponent(`Bonjour Orcel,\n\nJe te contacte au sujet de : ${topic}.\n`);
+    mailtoLink.href = `mailto:orcelleens@gmail.com?subject=${subject}&body=${body}`;
+  };
+
+  const openModal = (trigger: HTMLElement | null) => {
+    lastTrigger = trigger;
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      closeBtn?.focus({ preventScroll: true });
+    });
+  };
+
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    lastTrigger?.focus({ preventScroll: true });
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-contact-open]').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(trigger);
+    });
+  });
+
+  modal.querySelectorAll('[data-contact-close]').forEach((closer) => {
+    closer.addEventListener('click', closeModal);
+  });
+
+  topicChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const topic = chip.getAttribute('data-contact-topic') ?? 'Produit web';
+      topicChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      updateMailto(topic);
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+}
+
 function initCertModal(): void {
   const modal = document.getElementById('cert-modal');
   const modalImg = document.getElementById('cert-modal-img') as HTMLImageElement | null;
@@ -534,6 +593,7 @@ initTrendBitesSwitcher();
 initHeroPointerDepth();
 initSurfaceGlows();
 initScrollVelocityMomentum();
+initContactModal();
 initCertModal();
 initMobileMenu();
 initCopyButtons();
