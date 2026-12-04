@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Orcel Leens · Développeur web, Produit, SEO &amp; Automatisation</title>
+  <meta name="description" content="Portfolio d'Orcel Leens au Québec : création d'applications web et SaaS, SEO technique, analytics PostHog et automatisation n8n. Certifications Vercel Next.js et Scrimba React.">
+
+  <meta property="og:title" content="Orcel Leens · Développeur web, Produit, SEO & Automatisation">
+  <meta property="og:description" content="Des produits web orientés résultats : lancement V1, SEO technique, analytics PostHog et workflows n8n. Projets : TrendBites, SpecWatch, Flowcase.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/orcel-portrait.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230A0D0C'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%232EE58A' font-family='monospace' font-weight='700' font-size='14'>OL</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="scrollcraft.css">
+</head>
+<body>
+  <span data-sc-progress aria-hidden="true"></span>
+  <div class="sc-grain" aria-hidden="true"></div>
+
+  <header class="site-nav">
+    <div class="site-nav__inner sc-wrap">
+      <a class="brand" href="#profil" aria-label="Orcel Leens, retour en haut">
+        <span class="brand__mark" aria-hidden="true">OL</span>
+        <span class="brand__prompt" aria-hidden="true">&gt;_</span>
+        <span class="brand__name">Orcel Leens</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#impact">Impact</a>
+        <a href="#projets">Projets</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#competences">Technique</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="mailto:orcelleens@gmail.com?subject=Contact%20depuis%20ton%20portfolio">
+          Me contacter
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <a href="#impact">Impact business</a>
+      <a href="#projets">Projets</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#competences">Socle technique</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ACTE 1 · OUVERTURE : flow + parallax (4 plans) + perspective 3D -->
+    <section id="profil" class="hero" data-sc-act="flow" data-sc-drift="#0A0D0C">
+      <div class="hero__grid-bg" data-sc-parallax="-0.6" aria-hidden="true"></div>
+      <div class="hero__aura" aria-hidden="true"></div>
+
+      <div class="sc-wrap hero__layout">
+        <div class="hero__copy">
+          <p class="loc-pill">
+            <span class="loc-dot" aria-hidden="true"></span>
+            <span>Québec, Canada</span>
+          </p>
+
+          <h1 class="sc-display hero__title">Orcel Leens</h1>
+
+          <p class="hero__role">Développeur web · Produits numériques, SEO &amp; Automatisation</p>
+
+          <p class="sc-body hero__lede">
+            J'aide à transformer une idée en produit web mesurable : lancement rapide, SEO technique, suivi analytics et automatisations n8n.
+          </p>
+
+          <div class="hero__cta-row">
+            <a class="btn btn--primary" href="#projets">
+              <span>Voir mes projets</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost" href="#certifications">Mes certifications</a>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-label="Portrait d'Orcel Leens">
+          <div class="hero__monogram" data-sc-parallax="-0.3" aria-hidden="true">OL</div>
+
+          <figure class="portrait-frame" data-sc-parallax="0.14" data-sc-reveal="up" data-sc-reveal-at="0.04 0.42">
+            <img
+              src="assets/orcel-portrait.jpg"
+              width="1152"
+              height="1536"
+              alt="Portrait d'Orcel Leens, développeur web au Québec"
+              fetchpriority="high"
+            >
+            <div class="portrait-sheen" aria-hidden="true"></div>
+          </figure>
+
+          <div class="portrait-tag" data-sc-parallax="0.42">
+            <span class="portrait-tag__prompt" aria-hidden="true">&gt;_</span>
+            <div class="portrait-tag__text">
+              <strong>orcel.leens</strong>
+              <span>Produit · SEO · Analytics · n8n</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="sc-rule">
+
+    <!-- ACTE 2 · PREMIÈRE PARTIE BUSINESS & RÉSULTATS : interactif + compact -->
+    <section id="impact" class="sc-section section-impact" data-sc-act="flow" data-sc-drift="#0D1210">
+      <div class="sc-wrap impact-layout">
+        <div class="impact-panel surface-glow" data-sc-in data-sc-stagger="50">
+          <div class="impact-panel__head">
+            <h2 class="section-heading">
+              <span class="heading-prefix" aria-hidden="true">&gt;</span>
+              Ce que j'apporte côté business
+            </h2>
+            <p class="sc-body">
+              Avant le code, chaque décision vise un résultat concret : visibilité, clarté produit ou gain de temps opérationnel.
+            </p>
+          </div>
+
+          <div class="outcome-tabs" role="tablist" aria-label="Domaines d'impact">
+            <div class="outcome-tabs__indicator" aria-hidden="true"></div>
+            <button type="button" role="tab" class="outcome-tab is-active" aria-selected="true" data-outcome-id="product">
+              Produit &amp; Lancement
+            </button>
+            <button type="button" role="tab" class="outcome-tab" aria-selected="false" data-outcome-id="growth">
+              SEO &amp; Analytics
+            </button>
+            <button type="button" role="tab" class="outcome-tab" aria-selected="false" data-outcome-id="automation">
+              Automatisation &amp; API
+            </button>
+          </div>
+
+          <div id="outcome-stage" class="outcome-stage" aria-live="polite">
+            <!-- Rempli dynamiquement depuis src/data/portfolio.ts -->
+          </div>
+        </div>
+
+        <aside class="approach-card surface-glow" data-sc-in data-sc-stagger="60">
+          <span class="sc-label">Méthode</span>
+          <h3 class="approach-card__title">De l'objectif à la mesure</h3>
+          <ol id="approach-list" class="approach-list">
+            <!-- Rempli depuis portfolio.ts -->
+          </ol>
+          <p class="approach-card__note">
+            Note e-commerce : les travaux Shopify Liquid présentés plus bas restent en environnement de développement (hors production).
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ACTE 3 · GALERIE PROJETS (LE PIC) : pan + tilt + vélocité -->
+    <section id="projets" class="projects-act" data-sc-act="pan" data-sc-span="3.2" data-sc-drift="#090C0B" aria-label="Projets sélectionnés">
+      <div data-sc-stage class="projects-stage">
+        <div class="projects-rail" data-sc-pan="0.06">
+          <div class="rail-lead">
+            <span class="sc-label">Réalisations</span>
+            <h2 class="sc-display sc-display--lg">Produits et prototypes</h2>
+            <p class="sc-body">
+              Fais défiler pour parcourir chaque projet avec son résultat visé, son statut exact et ses captures réelles.
+            </p>
+            <div class="rail-lead__legend">
+              <span>TrendBites</span>
+              <span>SpecWatch</span>
+              <span>Flowcase</span>
+              <span>Hydra (dev)</span>
+            </div>
+          </div>
+
+          <div id="projects-track" class="projects-cards">
+            <!-- Populé depuis src/data/portfolio.ts -->
+          </div>
+
+          <aside class="rail-tail">
+            <span class="sc-label">Preuves</span>
+            <h3 class="sc-display sc-display--md">Certifications et pile technique</h3>
+            <p class="sc-body">
+              Découvre mes certifications React / Next.js et le détail technique juste en dessous.
+            </p>
+            <a class="btn btn--ghost btn--sm" href="#certifications">Voir les certifications</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <hr class="sc-rule">
+
+    <!-- ACTE 4 · CERTIFICATIONS EN VEDETTE : Vercel + Scrimba -->
+    <section id="certifications" class="sc-section section-certs" data-sc-act="flow" data-sc-drift="#0B100E">
+      <div class="sc-wrap certs-layout">
+        <div class="certs-header" data-sc-in data-sc-stagger="50">
+          <h2 class="section-heading">
+            <span class="heading-prefix" aria-hidden="true">&gt;</span>
+            Certifications
+          </h2>
+          <p class="sc-body">
+            Validations officielles en React et Next.js, complétées par une pratique continue sur des produits déployés.
+          </p>
+        </div>
+
+        <div class="certs-grid">
+          <article class="cert-feature surface-glow" data-sc-reveal="up" data-sc-reveal-at="0.06 0.48">
+            <div class="cert-feature__media">
+              <button
+                type="button"
+                class="cert-zoom-btn"
+                data-cert-zoom="assets/react-foundations-cert.png"
+                aria-label="Agrandir le certificat React Foundations for Next.js de Vercel"
+              >
+                <img
+                  src="assets/react-foundations-cert.png"
+                  width="1200"
+                  height="730"
+                  loading="lazy"
+                  alt="Certificat officiel Vercel React Foundations for Next.js délivré à Orcel Leens le 10 juillet 2026"
+                >
+                <span class="cert-zoom-pill">Agrandir</span>
+              </button>
+            </div>
+            <div class="cert-feature__body">
+              <div class="cert-badge-row">
+                <span class="cert-check" aria-hidden="true">✓</span>
+                <span class="sc-label">Vercel · 10 juillet 2026</span>
+              </div>
+              <h3>React Foundations for Next.js</h3>
+              <p class="sc-body">
+                Architecture React moderne, séparation composants serveur et client, et transition structurée vers Next.js.
+              </p>
+              <p class="cert-id">ID : <code>react-foundations</code></p>
+              <div class="cert-actions">
+                <a
+                  class="btn btn--primary btn--sm"
+                  href="https://nextjs.org/learn/certificate?course=react-foundations&user=166823&certId=react-foundations-166823-1783715836011"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Vérifier sur nextjs.org ↗
+                </a>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--sm"
+                  data-cert-zoom="assets/react-foundations-cert.png"
+                >
+                  Voir le certificat
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-scrimba surface-glow" data-sc-reveal="left" data-sc-reveal-at="0.1 0.52">
+            <div class="cert-scrimba__top">
+              <div class="cert-badge-row">
+                <span class="cert-check" aria-hidden="true">✓</span>
+                <span class="sc-label">Scrimba · React</span>
+              </div>
+              <h3>Certification React</h3>
+              <p class="sc-body">
+                Parcours interactif centré sur la construction de composants réutilisables, la gestion d’état, les hooks React et l’architecture d’interfaces dynamiques.
+              </p>
+            </div>
+
+            <div class="cert-scrimba__visual" aria-hidden="true">
+              <div class="scrimba-chip-row">
+                <span>Components</span>
+                <span>useState · useEffect</span>
+                <span>Props &amp; Data Flow</span>
+                <span>Interactive Apps</span>
+              </div>
+            </div>
+
+            <div class="cert-scrimba__foot">
+              <a
+                class="project-link"
+                href="https://github.com/orcelleens/Scrimba-project-Tanzie"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Projet React Tenzies sur GitHub ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="sc-rule">
+
+    <!-- ACTE 5 · DEUXIÈME PARTIE PLUS TECHNIQUE : filtre interactif + poste réel -->
+    <section id="competences" class="sc-section section-stack" data-sc-act="flow" data-sc-drift="#0C100E">
+      <div class="sc-wrap stack-layout">
+        <div class="stack-top" data-sc-in data-sc-stagger="50">
+          <div>
+            <h2 class="section-heading">
+              <span class="heading-prefix" aria-hidden="true">&gt;</span>
+              Socle technique et sous-compétences
+            </h2>
+            <p class="sc-body">
+              Une pile choisie pour livrer vite, mesurer l'usage et faire évoluer le code proprement.
+            </p>
+          </div>
+
+          <div class="skill-filters" role="group" aria-label="Filtrer les compétences">
+            <button type="button" class="filter-pill is-active" data-skill-filter="all">Tout</button>
+            <button type="button" class="filter-pill" data-skill-filter="business">Business · SEO · n8n</button>
+            <button type="button" class="filter-pill" data-skill-filter="tech">Code · Infra</button>
+            <button type="button" class="filter-pill" data-skill-filter="exploration">Explorations</button>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="skills-grid" data-sc-in data-sc-stagger="40">
+          <!-- Rempli depuis src/data/portfolio.ts -->
+        </div>
+
+        <article class="tools-plate surface-glow" data-sc-reveal="left" data-sc-reveal-at="0.08 0.5">
+          <div class="tools-plate__copy">
+            <span class="sc-label">Poste de travail et outils</span>
+            <p class="tools-plate__list">GitHub · VS Code · Vercel · Supabase · PostHog · n8n · Claude · Gemini</p>
+          </div>
+          <figure class="tools-plate__photo">
+            <img
+              src="assets/setup-laptop.png"
+              width="1024"
+              height="768"
+              loading="lazy"
+              alt="Ordinateur portable d'Orcel avec autocollants Kali Linux, VS Code, Claude et OpenAI"
+            >
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <hr class="sc-rule">
+
+    <!-- ACTE 6 · CONTACT & RÉSEAUX VÉRIFIÉS -->
+    <section id="contact" class="sc-section section-contact" data-sc-act="flow" data-sc-drift="#0A0D0C">
+      <div class="sc-wrap">
+        <div class="contact-plate surface-glow" data-sc-reveal="up" data-sc-reveal-at="0.05 0.45">
+          <div class="contact-plate__main">
+            <h2 class="sc-display sc-display--lg">Un projet en tête ? Parlons-en.</h2>
+            <p class="sc-body">
+              Pour lancer un produit web, structurer ton SEO / analytics, automatiser un flux n8n ou discuter d’une opportunité, écris-moi directement.
+            </p>
+            <div class="contact-plate__actions">
+              <a class="btn btn--primary" href="mailto:orcelleens@gmail.com?subject=Contact%20depuis%20ton%20portfolio">
+                Envoyer un courriel
+              </a>
+              <button class="btn btn--ghost" type="button" data-copy-text="orcelleens@gmail.com">
+                <span data-copy-label>Copier orcelleens@gmail.com</span>
+              </button>
+            </div>
+          </div>
+
+          <dl class="contact-plate__meta">
+            <div>
+              <dt>Courriel</dt>
+              <dd><a href="mailto:orcelleens@gmail.com">orcelleens@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Discord</dt>
+              <dd>
+                <button type="button" class="inline-copy-btn" data-copy-text="orcel0106">
+                  <span data-copy-label>orcel0106 (copier)</span>
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href="https://www.linkedin.com/in/orcel-tambo-ngouffo-4a7b88354/" target="_blank" rel="noopener noreferrer">
+                  Orcel Tambo Ngouffo ↗
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd>
+                <a href="https://www.instagram.com/orcelleens/" target="_blank" rel="noopener noreferrer">
+                  @orcelleens ↗
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd>
+                <a href="https://github.com/orcelleens" target="_blank" rel="noopener noreferrer">
+                  github.com/orcelleens ↗
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Localisation</dt>
+              <dd>Québec, Canada</dd>
+            </div>
+          </dl>
+        </div>
+
+        <footer class="site-footer">
+          <p>© <span id="year">2026</span> Orcel Leens · Québec, Canada</p>
+          <nav class="site-footer__links" aria-label="Pied de page">
+            <a href="#impact">Impact</a>
+            <a href="#projets">Projets</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#competences">Technique</a>
+            <a href="mailto:orcelleens@gmail.com">orcelleens@gmail.com</a>
+          </nav>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL APERÇU CERTIFICAT -->
+  <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-label="Aperçu du certificat Vercel" hidden>
+    <div class="cert-modal__backdrop" data-cert-close></div>
+    <div class="cert-modal__dialog">
+      <button type="button" class="cert-modal__close" data-cert-close aria-label="Fermer l'aperçu">Fermer ✕</button>
+      <img id="cert-modal-img" src="assets/react-foundations-cert.png" width="1200" height="730" alt="Certificat React Foundations for Next.js de Vercel">
+    </div>
+  </div>
+
+  <!-- SIGNATURE MOVE · LE FIL TERMINAL (~ $) -->
+  <aside class="cmd-trace" aria-label="Fil de navigation terminal">
+    <div class="cmd-trace__inner">
+      <div class="cmd-trace__status">
+        <span class="cmd-trace__tilde" aria-hidden="true">~ $</span>
+        <code id="trace-path">cd ./profil</code>
+      </div>
+      <div class="cmd-trace__nodes" role="navigation" aria-label="Accès rapide par étape">
+        <button type="button" class="trace-node is-active" data-trace-target="#profil" data-trace-label="./profil">profil</button>
+        <button type="button" class="trace-node" data-trace-target="#impact" data-trace-label="./impact">impact</button>
+        <button type="button" class="trace-node" data-trace-target="#projets" data-trace-project="0" data-trace-label="./projets/trendbites">trendbites</button>
+        <button type="button" class="trace-node" data-trace-target="#projets" data-trace-project="1" data-trace-label="./projets/specwatch">specwatch</button>
+        <button type="button" class="trace-node" data-trace-target="#projets" data-trace-project="2" data-trace-label="./projets/flowcase">flowcase</button>
+        <button type="button" class="trace-node" data-trace-target="#projets" data-trace-project="3" data-trace-label="./projets/hydra">hydra</button>
+        <button type="button" class="trace-node" data-trace-target="#certifications" data-trace-label="./certifs">certifs</button>
+        <button type="button" class="trace-node" data-trace-target="#competences" data-trace-label="./stack">stack</button>
+        <button type="button" class="trace-node" data-trace-target="#contact" data-trace-label="./contact">contact</button>
+      </div>
+      <div class="cmd-trace__meter" aria-hidden="true">
+        <span id="trace-fill"></span>
+      </div>
+    </div>
+  </aside>
+
+  <script src="scrollcraft.js"></script>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
