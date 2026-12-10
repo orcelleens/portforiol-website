@@ -334,14 +334,20 @@ function initSurfaceGlows(): void {
 
 function initScrollVelocityMomentum(): void {
   const projectsAct = document.getElementById('projets');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!projectsAct || reduced) return;
+  if (!projectsAct || !finePointer || reduced) return;
 
   let lastY = window.scrollY;
   let velocity = 0;
   let rafId = 0;
 
   const settle = () => {
+    if (window.innerWidth <= 860) {
+      projectsAct.style.setProperty('--vel-skew', '0deg');
+      rafId = 0;
+      return;
+    }
     velocity *= 0.84;
     const skew = Math.max(Math.min(velocity * 0.04, 1.8), -1.8);
     projectsAct.style.setProperty('--vel-skew', `${skew.toFixed(3)}deg`);
@@ -356,6 +362,7 @@ function initScrollVelocityMomentum(): void {
   window.addEventListener(
     'scroll',
     () => {
+      if (window.innerWidth <= 860) return;
       const dy = window.scrollY - lastY;
       lastY = window.scrollY;
       velocity = velocity * 0.5 + dy * 0.5;
@@ -374,6 +381,7 @@ function initContactModal(): void {
   if (!modal) return;
 
   let lastTrigger: HTMLElement | null = null;
+  let scrollTimer = 0;
 
   const updateMailto = (topic: string) => {
     if (!mailtoLink) return;
@@ -384,19 +392,31 @@ function initContactModal(): void {
 
   const openModal = (trigger: HTMLElement | null) => {
     lastTrigger = trigger;
-    if (contactSection) {
+    window.clearTimeout(scrollTimer);
+
+    const rect = contactSection?.getBoundingClientRect();
+    const alreadyNear = rect ? rect.top >= 0 && rect.top <= window.innerHeight * 0.55 : true;
+
+    if (contactSection && !alreadyNear) {
       contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    requestAnimationFrame(() => {
-      closeBtn?.focus({ preventScroll: true });
-    });
+
+    const reveal = () => {
+      modal.hidden = false;
+      document.documentElement.classList.add('modal-open');
+      requestAnimationFrame(() => {
+        closeBtn?.focus({ preventScroll: true });
+      });
+    };
+
+    // Wait briefly so iOS Safari completes the anchor scroll before scroll-locking
+    scrollTimer = window.setTimeout(reveal, alreadyNear ? 0 : 220);
   };
 
   const closeModal = () => {
+    window.clearTimeout(scrollTimer);
     modal.hidden = true;
-    document.body.style.overflow = '';
+    document.documentElement.classList.remove('modal-open');
     lastTrigger?.focus({ preventScroll: true });
   };
 
@@ -432,12 +452,12 @@ function initCertModal(): void {
   const openModal = (src: string) => {
     modalImg.src = src;
     modal.hidden = false;
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('modal-open');
   };
 
   const closeModal = () => {
     modal.hidden = true;
-    document.body.style.overflow = '';
+    document.documentElement.classList.remove('modal-open');
   };
 
   document.querySelectorAll<HTMLElement>('[data-cert-zoom]').forEach((trigger) => {
@@ -530,10 +550,21 @@ function initCommandTrace(): void {
     if (activeSectionId === 'competences') activeLabel = './stack';
 
     if (activeSectionId === 'projets' && projectsAct) {
-      const pRaw = parseFloat(projectsAct.style.getPropertyValue('--sc-p') || '0');
-      const p = Number.isFinite(pRaw) ? Math.min(Math.max(pRaw, 0), 0.999) : 0;
-      const idx = Math.min(Math.floor(p * PROJECTS.length), PROJECTS.length - 1);
-      activeLabel = `./projets/${PROJECTS[idx].slug}`;
+      if (window.innerWidth <= 860 || window.innerHeight <= 640) {
+        let currentSlug = PROJECTS[0].slug;
+        for (const pItem of PROJECTS) {
+          const cardEl = document.getElementById(`project-${pItem.slug}`);
+          if (cardEl && cardEl.getBoundingClientRect().top <= vh * 0.52) {
+            currentSlug = pItem.slug;
+          }
+        }
+        activeLabel = `./projets/${currentSlug}`;
+      } else {
+        const pRaw = parseFloat(projectsAct.style.getPropertyValue('--sc-p') || '0');
+        const p = Number.isFinite(pRaw) ? Math.min(Math.max(pRaw, 0), 0.999) : 0;
+        const idx = Math.min(Math.floor(p * PROJECTS.length), PROJECTS.length - 1);
+        activeLabel = `./projets/${PROJECTS[idx].slug}`;
+      }
     }
 
     visited.add(activeLabel);
@@ -561,10 +592,15 @@ function initCommandTrace(): void {
 
       if (projIdxStr !== null && projectsAct) {
         const idx = parseInt(projIdxStr, 10);
-        const actTop = projectsAct.getBoundingClientRect().top + window.scrollY;
-        const travel = Math.max(projectsAct.offsetHeight - window.innerHeight, 1);
-        const targetP = (idx + 0.32) / PROJECTS.length;
-        window.scrollTo({ top: actTop + travel * targetP, behavior: 'smooth' });
+        if (window.innerWidth <= 860 || window.innerHeight <= 640) {
+          const cardEl = document.getElementById(`project-${PROJECTS[idx]?.slug ?? ''}`);
+          (cardEl ?? target).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          const actTop = projectsAct.getBoundingClientRect().top + window.scrollY;
+          const travel = Math.max(projectsAct.offsetHeight - window.innerHeight, 1);
+          const targetP = (idx + 0.32) / PROJECTS.length;
+          window.scrollTo({ top: actTop + travel * targetP, behavior: 'smooth' });
+        }
       } else {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
