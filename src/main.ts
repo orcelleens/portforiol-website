@@ -49,12 +49,12 @@ function renderPreview(project: ProjectItem): string {
     ).join('');
 
     return `
-      <div class="device-frame" data-sc-tilt="6">
+      <div class="device-frame device-frame--interactive">
         <div class="device-frame__bar">
           <span class="device-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="device-url">${project.frameTitle}</span>
         </div>
-        <div class="device-frame__viewport">
+        <div class="device-frame__viewport device-frame__viewport--tb">
           <div class="tb-stage">
             <div class="tb-phone">
               <img id="tb-active-img" src="${first.src}" width="540" height="1170" alt="${first.alt}" loading="lazy">
@@ -79,7 +79,7 @@ function renderPreview(project: ProjectItem): string {
           <span class="device-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="device-url">${project.frameTitle}</span>
         </div>
-        <div class="device-frame__viewport">
+        <div class="device-frame__viewport device-frame__viewport--hydra">
           <div class="hydra-preview" role="img" aria-label="Aperçu illustratif et anonymisé du thème Shopify Hydra en Liquid">
             <span class="hydra-preview__note">Exploration dev · Hors production</span>
             <pre class="hydra-preview__code"><code>{% <span class="hl-key">assign</span> condition = product.metafields.custom.condition %}
@@ -343,7 +343,7 @@ function initScrollVelocityMomentum(): void {
   let rafId = 0;
 
   const settle = () => {
-    if (window.innerWidth <= 860) {
+    if (window.innerWidth <= 900 || window.innerHeight <= 680) {
       projectsAct.style.setProperty('--vel-skew', '0deg');
       rafId = 0;
       return;
@@ -362,7 +362,7 @@ function initScrollVelocityMomentum(): void {
   window.addEventListener(
     'scroll',
     () => {
-      if (window.innerWidth <= 860) return;
+      if (window.innerWidth <= 900 || window.innerHeight <= 680) return;
       const dy = window.scrollY - lastY;
       lastY = window.scrollY;
       velocity = velocity * 0.5 + dy * 0.5;
@@ -550,7 +550,7 @@ function initCommandTrace(): void {
     if (activeSectionId === 'competences') activeLabel = './stack';
 
     if (activeSectionId === 'projets' && projectsAct) {
-      if (window.innerWidth <= 860 || window.innerHeight <= 640) {
+      if (window.innerWidth <= 900 || window.innerHeight <= 680) {
         let currentSlug = PROJECTS[0].slug;
         for (const pItem of PROJECTS) {
           const cardEl = document.getElementById(`project-${pItem.slug}`);
@@ -592,7 +592,7 @@ function initCommandTrace(): void {
 
       if (projIdxStr !== null && projectsAct) {
         const idx = parseInt(projIdxStr, 10);
-        if (window.innerWidth <= 860 || window.innerHeight <= 640) {
+        if (window.innerWidth <= 900 || window.innerHeight <= 680) {
           const cardEl = document.getElementById(`project-${PROJECTS[idx]?.slug ?? ''}`);
           (cardEl ?? target).scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
