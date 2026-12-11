@@ -592,7 +592,7 @@ function initCommandTrace(): void {
 
       if (projIdxStr !== null && projectsAct) {
         const idx = parseInt(projIdxStr, 10);
-        if (window.innerWidth <= 900 || window.innerHeight <= 680) {
+        if (window.innerHeight <= 500) {
           const cardEl = document.getElementById(`project-${PROJECTS[idx]?.slug ?? ''}`);
           (cardEl ?? target).scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
